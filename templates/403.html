@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">Access denied</h1>
+<p>Your role cannot open this page. <a href="{% url 'dashboard' %}">Go to your dashboard</a></p>
+{% endblock %}

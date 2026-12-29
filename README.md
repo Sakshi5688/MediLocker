@@ -1,0 +1,62 @@
+# MediLocker
+
+A consent-based medical record locker built with Python and Django.
+A portfolio project: it uses made-up data only and is not for real patient records.
+
+## Status
+
+- [x] Step 1: project setup, six roles, signup, login, access control, tests
+- [ ] Step 2: patient smart card and QR scan
+- [ ] Step 3: medical records with encryption
+- [ ] Step 4: consent, emergency view, audit log
+- [ ] Step 5: prescriptions, claims, appointments
+- [ ] Step 6: analytics dashboard
+
+## Run it (Windows)
+
+Needs Python 3.10 or newer.
+
+```bat
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env
+python -c "from django.core.management.utils import get_random_secret_key as k; print(k())"
+```
+
+Paste the printed key into `.env` after `SECRET_KEY=`, then:
+
+```bat
+python manage.py migrate
+python manage.py seed_demo
+python manage.py runserver
+```
+
+Open http://127.0.0.1:8000 and log in as `demo_patient`, `demo_hospital`, `demo_doctor`,
+`demo_pharmacy`, `demo_insurer` or `demo_admin`. The password is `Demo@Medi2026` (local demo only).
+
+On macOS or Linux use `source .venv/bin/activate` and `cp` in place of `copy`.
+
+To use the Django admin at `/admin`, run `python manage.py createsuperuser`.
+
+## Run the tests
+
+```bat
+python manage.py test
+```
+
+## Push to GitHub
+
+Create an empty repository on GitHub, then:
+
+```bat
+git init
+git add .
+git status
+git commit -m "Step 1: project setup, roles and login"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/medilocker.git
+git push -u origin main
+```
+
+Check in `git status` that `.env` and `db.sqlite3` are not listed.

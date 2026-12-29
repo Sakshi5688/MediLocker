@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">{{ user.get_role_display }} dashboard</h1>
+<p class="text-secondary">Welcome, {{ user.first_name|default:user.username }}. These features arrive in the next steps.</p>
+<div class="row g-3">
+  {% for feature in features %}
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h6 mb-1">{{ feature }}</h2>
+    <span class="badge text-bg-secondary">Coming soon</span>
+  </div></div></div>
+  {% endfor %}
+</div>
+{% endblock %}
