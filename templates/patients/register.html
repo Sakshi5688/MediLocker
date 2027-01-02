@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Register patient · MediLocker{% endblock %}
+{% block content %}
+<div class="card ml-form mx-auto"><div class="card-body p-4">
+  <h1 class="h4 mb-3">Register a patient</h1>
+  <p class="small text-secondary">Use made-up details only.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button class="btn btn-success w-100 mt-3" type="submit">Register</button>
+  </form>
+</div></div>
+{% endblock %}

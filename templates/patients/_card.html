@@ -1,0 +1,10 @@
+<div class="smart-card">
+  <div>
+    <div class="smart-card-brand">MediLocker</div>
+    <div class="smart-card-name">{{ patient.user.get_full_name|default:patient.user.username }}</div>
+    <div class="small">Blood group: {{ patient.blood_group|default:"not recorded" }}</div>
+    <div class="smart-card-number">{{ card.card_number }}</div>
+  </div>
+  <img src="{{ qr }}" alt="QR code for card {{ card.card_number }}" width="150" height="150">
+</div>
+<button type="button" class="btn btn-outline-success btn-sm mt-2 no-print" onclick="window.print()">Print card</button>

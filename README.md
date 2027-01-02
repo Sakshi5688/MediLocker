@@ -6,7 +6,7 @@ A portfolio project: it uses made-up data only and is not for real patient recor
 ## Status
 
 - [x] Step 1: project setup, six roles, signup, login, access control, tests
-- [ ] Step 2: patient smart card and QR scan
+- [x] Step 2: patient registration, smart card with QR, camera scan, block and reissue
 - [ ] Step 3: medical records with encryption
 - [ ] Step 4: consent, emergency view, audit log
 - [ ] Step 5: prescriptions, claims, appointments
@@ -35,9 +35,21 @@ python manage.py runserver
 Open http://127.0.0.1:8000 and log in as `demo_patient`, `demo_hospital`, `demo_doctor`,
 `demo_pharmacy`, `demo_insurer` or `demo_admin`. The password is `Demo@Medi2026` (local demo only).
 
+In PowerShell, if activation says "running scripts is disabled", first run
+`Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned`.
+
 On macOS or Linux use `source .venv/bin/activate` and `cp` in place of `copy`.
 
 To use the Django admin at `/admin`, run `python manage.py createsuperuser`.
+
+## Try the smart card
+
+1. Log in as `demo_hospital`, register a made-up patient and issue a card.
+2. Save a screenshot of the card.
+3. Log in as `demo_doctor`, open **Scan a card**, and show the QR to the camera or upload the screenshot.
+4. Reissue the card and scan the old picture again: it is refused.
+
+The QR holds only a random token, never medical data.
 
 ## Run the tests
 

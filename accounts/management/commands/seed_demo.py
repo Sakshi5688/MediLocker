@@ -20,6 +20,10 @@ class Command(BaseCommand):
             if created:
                 user.set_password(DEMO_PASSWORD)
                 user.save()
+            if role == Role.ADMIN:
+                # Lets the demo admin open Django's /admin pages.
+                user.is_staff = user.is_superuser = True
+                user.save(update_fields=["is_staff", "is_superuser"])
             if role == Role.PATIENT:
                 PatientProfile.objects.get_or_create(user=user)
         self.stdout.write(f"Demo users are ready. Password for all: {DEMO_PASSWORD}")

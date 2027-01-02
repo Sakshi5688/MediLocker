@@ -13,6 +13,13 @@ urlpatterns = [
         name="login",
     ),
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
+    path(
+        "password/",
+        auth_views.PasswordChangeView.as_view(
+            template_name="accounts/password.html", success_url="/"
+        ),
+        name="password_change",
+    ),
     path("signup/", views.signup, name="signup"),
     path("home/<str:role>/", views.role_home, name="role_home"),
 ]

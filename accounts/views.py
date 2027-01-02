@@ -6,14 +6,14 @@ from django.shortcuts import redirect, render
 from .forms import PatientSignupForm
 from .models import Role
 
-# What each role will be able to do. Later steps turn these into real pages.
-COMING_NEXT = {
-    Role.PATIENT: ["My smart card", "My medical records", "Who can see my data"],
-    Role.HOSPITAL: ["Register a patient", "Issue a smart card", "Appointments"],
-    Role.DOCTOR: ["Scan a card", "Add diagnosis", "Write a prescription"],
-    Role.PHARMACY: ["Check a prescription", "Dispense medicine"],
-    Role.INSURER: ["View claims", "Verify claim records"],
-    Role.ADMIN: ["Manage users", "Audit log", "Analytics"],
+# (feature, URL name). None means a later step builds it.
+FEATURES = {
+    Role.PATIENT: [("My smart card", "my_card"), ("My medical records", None), ("Who can see my data", None)],
+    Role.HOSPITAL: [("Register a patient", "register_patient"), ("Patients and smart cards", "patient_list"), ("Appointments", None)],
+    Role.DOCTOR: [("Scan a card", "scan"), ("Add diagnosis", None), ("Write a prescription", None)],
+    Role.PHARMACY: [("Check a prescription", None), ("Dispense medicine", None)],
+    Role.INSURER: [("View claims", None), ("Verify claim records", None)],
+    Role.ADMIN: [("Manage users", "admin:index"), ("Audit log", None), ("Analytics", None)],
 }
 
 
@@ -38,4 +38,4 @@ def role_home(request, role):
     """A user can open only the dashboard that matches their own role."""
     if role != request.user.role:
         raise PermissionDenied
-    return render(request, "accounts/home.html", {"features": COMING_NEXT[request.user.role]})
+    return render(request, "accounts/home.html", {"features": FEATURES[request.user.role]})

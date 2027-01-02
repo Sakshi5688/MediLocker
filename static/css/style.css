@@ -1,8 +1,19 @@
 body { background: #f4f7f6; }
 .ml-nav { background: #14635a; }
 .ml-form { max-width: 440px; }
-.ml-form input { display: block; width: 100%; padding: .45rem .6rem; border: 1px solid #ced4da; border-radius: .375rem; }
+.ml-form input, .ml-form select, .ml-form textarea { display: block; width: 100%; padding: .45rem .6rem; border: 1px solid #ced4da; border-radius: .375rem; }
 .ml-form form > div { margin-bottom: .8rem; }
 .ml-form .helptext { display: block; font-size: .8rem; color: #6c757d; }
 .ml-form .helptext ul { padding-left: 1rem; margin: .25rem 0; }
 .ml-form .errorlist { color: #b02a37; padding-left: 1rem; font-size: .85rem; }
+#reader { max-width: 460px; }
+.smart-card { display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  width: 100%; max-width: 430px; padding: 1.25rem; border-radius: 14px; background: #14635a; color: #fff; }
+.smart-card img { background: #fff; border-radius: 8px; }
+.smart-card-brand { font-weight: 700; letter-spacing: .05em; }
+.smart-card-name { font-size: 1.2rem; margin-top: .75rem; }
+.smart-card-number { font-family: monospace; margin-top: .75rem; }
+@media print {
+  .no-print, nav, .alert { display: none !important; }
+  .smart-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

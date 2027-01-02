@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Scan card · MediLocker{% endblock %}
+{% block content %}
+<h1 class="h3">Scan a smart card</h1>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+{% if patient %}
+<div class="card border-danger mb-4"><div class="card-body">
+  <h2 class="h5">Emergency view: {{ patient }}</h2>
+  <dl class="row mb-0">
+    <dt class="col-sm-3">Card</dt><dd class="col-sm-9">{{ card.card_number }}</dd>
+    <dt class="col-sm-3">Age</dt><dd class="col-sm-9">{{ age|default_if_none:"not recorded" }}</dd>
+    <dt class="col-sm-3">Blood group</dt><dd class="col-sm-9">{{ patient.blood_group|default:"not recorded" }}</dd>
+    <dt class="col-sm-3">Allergies</dt><dd class="col-sm-9">{{ patient.allergies|default:"none recorded" }}</dd>
+    <dt class="col-sm-3">Emergency contact</dt>
+    <dd class="col-sm-9">{{ patient.emergency_contact_name|default:"not recorded" }} {{ patient.emergency_contact_phone }}</dd>
+  </dl>
+</div></div>
+<a class="btn btn-success" href="{% url 'scan' %}">Scan another card</a>
+{% else %}
+<p class="text-secondary">Show the QR code to the camera, or choose a picture of it.</p>
+<div id="reader" class="bg-white"></div>
+<form method="post" id="scan-form">{% csrf_token %}<input type="hidden" name="code" id="code"></form>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if not patient %}
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="{% static 'js/scan.js' %}"></script>
+{% endif %}
+{% endblock %}

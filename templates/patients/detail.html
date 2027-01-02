@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ patient }} · MediLocker{% endblock %}
+{% block content %}
+<p class="no-print"><a href="{% url 'patient_list' %}">&larr; All patients</a></p>
+<h1 class="h3 no-print">{{ patient }}</h1>
+{% if new_password %}
+<div class="alert alert-warning no-print">
+  Give these to the patient now. The password is shown only once.<br>
+  Username: <strong>{{ patient.user.username }}</strong> · Temporary password: <code>{{ new_password }}</code>
+</div>
+{% endif %}
+<div class="row g-4">
+  <div class="col-lg-6 no-print">
+    <div class="card ml-form"><div class="card-body">
+      <h2 class="h5">Emergency details</h2>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_div }}
+        <button class="btn btn-success" type="submit">Save</button>
+      </form>
+    </div></div>
+  </div>
+  <div class="col-lg-6">
+    <h2 class="h5 no-print">Smart card</h2>
+    {% if card %}
+      {% include "patients/_card.html" %}
+      <div class="d-flex gap-2 mt-3 no-print">
+        <form method="post" action="{% url 'issue_card' patient.pk %}">{% csrf_token %}
+          <button class="btn btn-warning btn-sm" type="submit">Reissue (lost card)</button></form>
+        <form method="post" action="{% url 'block_card' patient.pk %}">{% csrf_token %}
+          <button class="btn btn-danger btn-sm" type="submit">Block card</button></form>
+      </div>
+    {% else %}
+      <p>No active card.</p>
+      <form method="post" action="{% url 'issue_card' patient.pk %}">{% csrf_token %}
+        <button class="btn btn-success" type="submit">Issue card</button></form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
