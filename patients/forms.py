@@ -1,3 +1,5 @@
+import re
+
 from django import forms
 from django.db import transaction
 from django.utils import timezone
@@ -21,6 +23,18 @@ class ProfileForm(forms.ModelForm):
             "date_of_birth": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
             "allergies": forms.Textarea(attrs={"rows": 2}),
         }
+
+    def clean_emergency_contact_name(self):
+        name = self.cleaned_data.get("emergency_contact_name", "").strip()
+        if any(character.isdigit() for character in name):
+            raise forms.ValidationError("Enter a name, not a number.")
+        return name
+
+    def clean_emergency_contact_phone(self):
+        phone = re.sub(r"[ -]", "", self.cleaned_data.get("emergency_contact_phone", ""))
+        if phone and not re.fullmatch(r"(\+91)?[0-9]{10}", phone):
+            raise forms.ValidationError("Enter a 10-digit phone number.")
+        return phone
 
     def clean_date_of_birth(self):
         value = self.cleaned_data.get("date_of_birth")

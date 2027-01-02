@@ -1,0 +1,16 @@
+{% for record in records %}
+<div class="card mb-3"><div class="card-body">
+  <div class="small text-secondary">{{ record.created_at|date:"d M Y, H:i" }} · Dr. {{ record.doctor.get_full_name|default:record.doctor.username }}</div>
+  {% with info=record.data %}
+  {% if info %}
+    <h2 class="h6 mt-1">{{ info.diagnosis }}</h2>
+    <p class="mb-1">{{ info.notes|linebreaksbr }}</p>
+    {% if info.file_name %}<a href="{% url 'download_report' record.pk %}">Download {{ info.file_name }}</a>{% endif %}
+  {% else %}
+    <div class="text-danger">This record cannot be read: it was changed, or the key is wrong.</div>
+  {% endif %}
+  {% endwith %}
+</div></div>
+{% empty %}
+<p class="text-secondary">No records yet.</p>
+{% endfor %}

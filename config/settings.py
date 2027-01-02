@@ -11,6 +11,9 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 if not SECRET_KEY:
     raise ImproperlyConfigured("SECRET_KEY is missing. Copy .env.example to .env and set it.")
 
+# 32 random bytes in base64. Records cannot be read without it.
+RECORD_KEY = os.getenv("RECORD_KEY", "")
+
 DEBUG = os.getenv("DEBUG", "False") == "True"
 ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
 
@@ -23,6 +26,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "accounts",
     "patients",
+    "records",
 ]
 
 MIDDLEWARE = [

@@ -13,6 +13,7 @@ from accounts.permissions import role_required
 from .forms import ProfileForm, RegisterPatientForm
 from .models import SmartCard
 from .qr import qr_data_uri
+from .visits import end_visit, start_visit
 
 
 def active_card(patient):
@@ -141,12 +142,14 @@ def scan(request):
     context = {}
     if request.method == "POST":
         # Sent by POST so the token never appears in the address bar or server logs.
+        end_visit(request)
         card = SmartCard.from_qr(request.POST.get("code"))
         if card is None:
             context["error"] = "This is not a MediLocker card."
         elif card.status != SmartCard.Status.ACTIVE:
             context["error"] = "This card is blocked. No patient details are shown."
         else:
+            start_visit(request, card)
             context["patient"] = card.patient
             context["age"] = age_of(card.patient.date_of_birth)
             context["card"] = card

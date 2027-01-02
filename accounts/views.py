@@ -8,9 +8,9 @@ from .models import Role
 
 # (feature, URL name). None means a later step builds it.
 FEATURES = {
-    Role.PATIENT: [("My smart card", "my_card"), ("My medical records", None), ("Who can see my data", None)],
+    Role.PATIENT: [("My smart card", "my_card"), ("My medical records", "my_records"), ("Who can see my data", None)],
     Role.HOSPITAL: [("Register a patient", "register_patient"), ("Patients and smart cards", "patient_list"), ("Appointments", None)],
-    Role.DOCTOR: [("Scan a card", "scan"), ("Add diagnosis", None), ("Write a prescription", None)],
+    Role.DOCTOR: [("Scan a card", "scan"), ("Add diagnosis", "add_record"), ("Write a prescription", None)],
     Role.PHARMACY: [("Check a prescription", None), ("Dispense medicine", None)],
     Role.INSURER: [("View claims", None), ("Verify claim records", None)],
     Role.ADMIN: [("Manage users", "admin:index"), ("Audit log", None), ("Analytics", None)],

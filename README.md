@@ -7,7 +7,7 @@ A portfolio project: it uses made-up data only and is not for real patient recor
 
 - [x] Step 1: project setup, six roles, signup, login, access control, tests
 - [x] Step 2: patient registration, smart card with QR, camera scan, block and reissue
-- [ ] Step 3: medical records with encryption
+- [x] Step 3: medical records and reports, encrypted with AES-256-GCM
 - [ ] Step 4: consent, emergency view, audit log
 - [ ] Step 5: prescriptions, claims, appointments
 - [ ] Step 6: analytics dashboard
@@ -27,6 +27,7 @@ python -c "from django.core.management.utils import get_random_secret_key as k; 
 Paste the printed key into `.env` after `SECRET_KEY=`, then:
 
 ```bat
+python manage.py make_record_key
 python manage.py migrate
 python manage.py seed_demo
 python manage.py runserver
@@ -50,6 +51,14 @@ To use the Django admin at `/admin`, run `python manage.py createsuperuser`.
 4. Reissue the card and scan the old picture again: it is refused.
 
 The QR holds only a random token, never medical data.
+
+## How records are protected
+
+- Diagnosis, notes, file names and reports are encrypted with AES-256-GCM before saving.
+  `python manage.py peek_database` shows what is stored.
+- The key is `RECORD_KEY` in `.env`, never in Git. If it is lost, records cannot be recovered.
+- A doctor adds records only within 15 minutes of scanning an active card.
+- Limits: names and emergency details are not encrypted, and one key protects all records.
 
 ## Run the tests
 

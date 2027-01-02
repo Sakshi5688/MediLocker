@@ -16,7 +16,8 @@
     <dd class="col-sm-9">{{ patient.emergency_contact_name|default:"not recorded" }} {{ patient.emergency_contact_phone }}</dd>
   </dl>
 </div></div>
-<a class="btn btn-success" href="{% url 'scan' %}">Scan another card</a>
+<a class="btn btn-success" href="{% url 'add_record' %}">Add diagnosis</a>
+<a class="btn btn-outline-success" href="{% url 'scan' %}">Scan another card</a>
 {% else %}
 <p class="text-secondary">Show the QR code to the camera, or choose a picture of it.</p>
 <div id="reader" class="bg-white"></div>

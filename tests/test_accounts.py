@@ -1,3 +1,6 @@
+from io import StringIO
+
+from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 
@@ -60,3 +63,11 @@ class AccessTests(TestCase):
     def test_superuser_gets_the_admin_role(self):
         user = User.objects.create_superuser("boss", "b@example.com", PASSWORD)
         self.assertEqual(user.role, Role.ADMIN)
+
+
+class SeedDemoTests(TestCase):
+    def test_demo_admin_can_open_the_django_admin(self):
+        with self.settings(DEBUG=True):
+            call_command("seed_demo", stdout=StringIO())
+        self.client.force_login(User.objects.get(username="demo_admin"))
+        self.assertEqual(self.client.get("/admin/").status_code, 200)

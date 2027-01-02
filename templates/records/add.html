@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Add diagnosis · MediLocker{% endblock %}
+{% block content %}
+<h1 class="h3">Add diagnosis: {{ patient }}</h1>
+<p class="text-secondary">Blood group: {{ patient.blood_group|default:"not recorded" }} · Allergies: {{ patient.allergies|default:"none recorded" }}</p>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card ml-form"><div class="card-body">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="patient" value="{{ patient.pk }}">
+        {{ form.as_div }}
+        <button class="btn btn-success" type="submit">Save record</button>
+      </form>
+    </div></div>
+  </div>
+  <div class="col-lg-6">
+    <h2 class="h5">Your entries for this patient</h2>
+    {% include "records/_list.html" %}
+  </div>
+</div>
+{% endblock %}
